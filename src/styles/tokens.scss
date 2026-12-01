@@ -1,0 +1,65 @@
+// ============================================================================
+// Sistema de diseno - tres niveles: primitivos, semanticos y de componente.
+// Los componentes SOLO consumen tokens semanticos.
+// ============================================================================
+
+:root {
+  /* --- Nivel 1: tokens primitivos (valores crudos, no se usan en componentes) --- */
+  --blue-900: #16304b;
+  --blue-800: #1f3b5c;
+  --blue-100: #e8eef5;
+  --gold-500: #c9a227;
+  --gold-100: #f6edcd;
+  --red-600: #a33a2b;
+  --red-050: #fbeceb;
+  --green-600: #1f6b4a;
+  --green-050: #e7f3ed;
+  --gray-900: #1a1a1a;
+  --gray-600: #5a6472;
+  --gray-300: #d5dbe3;
+  --gray-100: #f4f6f9;
+  --white: #ffffff;
+
+  /* --- Nivel 2: tokens semanticos --- */
+  --color-primary: var(--blue-800);
+  --color-primary-soft: var(--blue-100);
+  --color-accent: var(--gold-500);
+  --color-accent-soft: var(--gold-100);
+  --color-text: var(--gray-900);
+  --color-text-muted: var(--gray-600);
+  --color-border: var(--gray-300);
+  --color-surface: var(--white);
+  --color-canvas: var(--gray-100);
+  --color-danger: var(--red-600);
+  --color-danger-soft: var(--red-050);
+  --color-success: var(--green-600);
+  --color-success-soft: var(--green-050);
+
+  /* Tipografia: escala 1.250 sobre 16px */
+  --font-body: 'Times New Roman', 'Liberation Serif', Georgia, serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 25px;
+  --text-2xl: 31px;
+
+  /* Espaciado en multiplos de 8px */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+
+  /* --- Nivel 3: tokens de componente --- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-raised: 0 8px 24px rgba(22, 48, 75, 0.12);
+  --motion-fast: 150ms;
+  --motion-base: 220ms;
+  --target-min: 44px;
+  --focus-ring: 2px solid var(--color-accent);
+}

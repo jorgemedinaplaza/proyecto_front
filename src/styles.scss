@@ -1,0 +1,394 @@
+@use './styles/tokens';
+
+/* ==========================================================================
+   Estilos globales. Solo consumen tokens semanticos: ninguna pantalla define
+   colores ni tamanos propios (regla de gobierno del sistema de diseno).
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--space-1);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+h1 { font-size: var(--text-xl); }
+h2 { font-size: var(--text-lg); }
+h3 { font-size: var(--text-base); }
+
+p { margin: 0 0 var(--space-2); }
+
+/* Foco visible y navegacion por teclado (criterio de accesibilidad) */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.cf-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-ui);
+  text-decoration: none;
+}
+
+.cf-skip-link:focus {
+  left: var(--space-2);
+  top: var(--space-1);
+}
+
+/* ---------------------------- Layout ------------------------------------ */
+.cf-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cf-main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-2);
+  padding-bottom: 96px;
+}
+
+.cf-container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-2);
+}
+
+.cf-stack > * + * {
+  margin-top: var(--space-2);
+}
+
+.cf-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.cf-row--between {
+  justify-content: space-between;
+}
+
+.cf-grid {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* ---------------------------- Tarjetas ---------------------------------- */
+.cf-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-2);
+}
+
+.cf-card--flush { padding: 0; overflow: hidden; }
+
+/* ---------------------------- Tipografia -------------------------------- */
+.cf-eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.cf-muted { color: var(--color-text-muted); }
+.cf-small { font-size: var(--text-sm); }
+
+/* ---------------------------- Formularios ------------------------------- */
+.cf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cf-field label {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cf-field input,
+.cf-field select {
+  min-height: var(--target-min);
+  padding: 10px 12px;
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+}
+
+.cf-field input:focus,
+.cf-field select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+  outline: none;
+}
+
+.cf-field input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.cf-error {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--color-danger);
+}
+
+.cf-hint {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.cf-form-grid {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .cf-form-grid--2 { grid-template-columns: 1fr 1fr; }
+  .cf-form-grid .cf-field--full { grid-column: 1 / -1; }
+}
+
+/* ---------------------------- Botones ----------------------------------- */
+.cf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--motion-fast) ease, transform var(--motion-fast) ease;
+}
+
+.cf-btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.cf-btn--primary:hover:not(:disabled) { background: var(--blue-900); }
+
+.cf-btn--secondary {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.cf-btn--ghost {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: transparent;
+  padding: 0 var(--space-2);
+}
+
+.cf-btn--block { width: 100%; }
+.cf-btn--lg { min-height: 52px; font-size: 16px; }
+.cf-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.cf-btn:active:not(:disabled) { transform: translateY(1px); }
+
+.cf-btn__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: cf-spin 700ms linear infinite;
+}
+
+@keyframes cf-spin { to { transform: rotate(360deg); } }
+
+/* ---------------------------- Barra superior / nav ---------------------- */
+.cf-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 var(--space-2);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.cf-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-decoration: none;
+}
+
+.cf-brand__mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--blue-900);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.cf-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cf-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.cf-nav__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 64px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-text-muted);
+}
+
+.cf-nav__link.is-active {
+  color: var(--color-primary);
+}
+
+.cf-nav__link.is-active .cf-nav__icon { color: var(--color-accent); }
+
+.cf-nav__icon { display: block; width: 22px; height: 22px; }
+
+@media (min-width: 900px) {
+  .cf-main { padding-bottom: var(--space-4); }
+  .cf-nav {
+    position: static;
+    max-width: 960px;
+    margin: 0 auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-3);
+  }
+}
+
+/* ---------------------------- Estados ----------------------------------- */
+.cf-alert {
+  padding: 12px var(--space-2);
+  border-radius: var(--radius-md);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+
+.cf-alert--error {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.cf-alert--success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.cf-skeleton {
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--gray-100) 25%, #e9edf3 37%, var(--gray-100) 63%);
+  background-size: 400% 100%;
+  animation: cf-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes cf-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* Respeto de la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
